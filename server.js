@@ -1,7 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const nodemailer = require('nodemailer');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cors = require('cors');
 const crypto = require('crypto');
@@ -10,7 +10,8 @@ const db = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = 'your_super_secret_key_change_in_production';
+const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_for_dev';
+
 
 // Middleware
 app.use(cors());
