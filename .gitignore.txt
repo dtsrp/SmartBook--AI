@@ -1,3 +1,4 @@
 node_modules/
-travel.db
+package-lock.json
 .env
+travel.db
